@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - [smp-tool] add 'confirm' subcommand to 'app' command to confirm an image slot
 - [smp-tool] add 'reset' subcommand to 'os' command to trigger a firmware reboot
+- **Breaking:** replace `From<u8> for OpCode` with `TryFrom<u8>`, returning the new `SmpError::UnknownOpCode` for opcodes 4 to 7 instead of panicking
+- **Breaking:** `SmpFrame::decode` returns `SmpError::InvalidFrame` when the buffer holds more bytes than the header's length field declares
+- Fix `SmpFrame::decode` panicking on an unknown opcode, and on a length field above 65527 (u16 overflow)
 
 ## [0.8.0] - 2025-01-08
 
